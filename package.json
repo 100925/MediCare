@@ -1,0 +1,10 @@
+{
+  "name": "medicare-hospital-portal",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {"node": ">=22.13.0"},
+  "scripts": {"dev": "concurrently -k \"node --watch server/index.js\" \"vite --host 127.0.0.1\"", "build": "vite build", "start": "node server/index.js", "test": "node --test tests/*.test.js"},
+  "dependencies": {"react":"^19.2.0","react-dom":"^19.2.0","express":"^5.2.1","mongodb":"^6.21.0","jsonwebtoken":"^9.0.2","bcryptjs":"^3.0.2","dotenv":"^17.2.3","cloudinary":"^2.8.0","express-rate-limit":"^8.2.1","cors":"^2.8.5"},
+  "devDependencies":{"vite":"^6.4.1","tailwindcss":"^3.4.17","postcss":"^8.5.6","autoprefixer":"^10.4.22","concurrently":"^9.2.1"}
+}
