@@ -1,5 +1,7 @@
 import React, {useEffect, useState} from 'react'
 
+import ReportExplorer from './ReportExplorer.jsx'
+
 const modules = import.meta.glob('./definitions/*.js', {
   eager: true,
   import: 'default',
@@ -49,7 +51,9 @@ export default function Reports({data, now}) {
     <article key={report.id}>
       <h2>{report.title}</h2>
       <p>{report.description}</p>
-      <ReportTable report={report} rows={rows}/>
+      <ReportExplorer report={report} rows={rows}>
+        {view => <ReportTable report={{...report, columns: view.columns}} rows={view.rows}/>}
+      </ReportExplorer>
     </article>
   </section>
 }
