@@ -1,0 +1,53 @@
+.medicare-document {
+  margin: 1rem auto;
+  color: #172d27;
+  background: white;
+}
+.medicare-document header {
+  display: block;
+  height: auto;
+  padding: .5rem 0;
+  border-bottom: 1px solid #94ad9f;
+}
+.medicare-document section {
+  margin-block: 1rem;
+}
+.medicare-document p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.medicare-document dl {
+  display: grid;
+  grid-template-columns: minmax(7rem, auto) 1fr;
+  gap: .4rem .8rem;
+}
+.medicare-document dt {
+  font-weight: 650;
+}
+.medicare-document dd {
+  margin: 0;
+}
+.medicare-print-root {
+  display: none;
+}
+@media print {
+  body.medicare-printing > :not(.medicare-print-root) {
+    display: none !important;
+  }
+  body.medicare-printing > .medicare-print-root {
+    display: block !important;
+    background: white;
+    color: black;
+  }
+  .medicare-print-root .medicare-document {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+  .medicare-print-root h2, .medicare-print-root h3 {
+    break-after: avoid;
+  }
+  .medicare-print-root tr, .medicare-print-root dl {
+    break-inside: avoid;
+  }
+}
