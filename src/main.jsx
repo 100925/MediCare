@@ -2,6 +2,7 @@ import React,{useEffect,useState} from 'react'
 import {createRoot} from 'react-dom/client'
 import {api,money,time} from './api'
 import './style.css'
+import Reports from './reports/Reports.jsx'
 
 function Brand(){return <div className="brand"><b aria-hidden="true">✚</b> MediCare</div>}
 function Input({label,...props}){return <label>{label}<input required {...props}/></label>}
@@ -86,10 +87,10 @@ function App(){
   if(invoice)return <Invoice v={invoice} close={()=>setInvoice(null)}/>
   const role=data.user.role
   const extra={patient:'Find a doctor',doctor:'Availability',admin:'Doctor accounts'}[role]
-  const pages=['Overview',extra,'Appointments',...(role==='admin'?[]:['Medical history'])]
+  const pages=['Overview',extra,'Appointments','Reports',...(role==='admin'?[]:['Medical history'])]
   const rows=page==='Medical history'?data.visits.filter(v=>v.status==='Completed').reverse():data.visits
   function open(p){setPage(p);setMsg('')}
   return <div className="layout"><aside><Brand/><p className="eyebrow navlabel">Workspace</p><nav>{pages.map(p=><button aria-current={page===p?'page':undefined} key={p} onClick={()=>open(p)}>{p}</button>)}</nav><button className="signout" onClick={logout}>Sign out</button></aside><main className="workspace"><header><span className="eyebrow">{role} portal</span><span>{data.user.name}</span></header><div className="heading"><h1>{page}</h1><button className="secondary" onClick={()=>reload().then(()=>setMsg('Workspace refreshed.')).catch(e=>setMsg(e.message))}>Refresh</button></div>{msg&&<p className="notice" role="status">{msg}</p>}
-  {page==='Overview'?<Overview data={data} now={now} open={open}/>:page==='Find a doctor'?<Directory data={data} mutate={mutate}/>:page==='Availability'?<Availability data={data} mutate={mutate}/>:page==='Doctor accounts'?<Doctors data={data} mutate={mutate}/>:rows.length?rows.map(v=><Visit key={v.id} v={v} role={role} mutate={mutate} print={setInvoice}/>):<article><h3>{page==='Medical history'?'No completed visits yet':'No appointments yet'}</h3><p>{role==='patient'?'Choose a doctor and book an available time to get started.':'New bookings will appear here.'}</p></article>}</main></div>
+  {page==='Reports'?<Reports data={data} now={now}/>:page==='Overview'?<Overview data={data} now={now} open={open}/>:page==='Find a doctor'?<Directory data={data} mutate={mutate}/>:page==='Availability'?<Availability data={data} mutate={mutate}/>:page==='Doctor accounts'?<Doctors data={data} mutate={mutate}/>:rows.length?rows.map(v=><Visit key={v.id} v={v} role={role} mutate={mutate} print={setInvoice}/>):<article><h3>{page==='Medical history'?'No completed visits yet':'No appointments yet'}</h3><p>{role==='patient'?'Choose a doctor and book an available time to get started.':'New bookings will appear here.'}</p></article>}</main></div>
 }
 createRoot(document.getElementById('root')).render(<App/>)
