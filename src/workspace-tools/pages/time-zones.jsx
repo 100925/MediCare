@@ -36,6 +36,7 @@ function ZoneConverter({data}) {
       </select>
     </label>
     {comparison && <div aria-live="polite">
+      <p>UTC appointment time: <time dateTime={comparison.utc}>{comparison.utc}</time></p>
       <ZoneDetails label="Your local time" result={comparison.local}/>
       <ZoneDetails label="Comparison time" result={comparison.other}/>
       <p>{comparison.dayDifference === 0 ? 'Both start on the same calendar date.' :
