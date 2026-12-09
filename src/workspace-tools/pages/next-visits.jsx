@@ -10,6 +10,7 @@ function Agenda({data, now}) {
     <label>Show appointments in the next
       <select value={days} onChange={event => setDays(Number(event.target.value))}>
         <option value={1}>24 hours by local clock</option>
+        <option value={2}>2 days</option>
         <option value={7}>7 days</option>
         <option value={14}>14 days</option>
         <option value={30}>30 days</option>
