@@ -12,7 +12,10 @@ function Prescription({data}) {
   if (!record) return <p>No completed prescriptions are available.</p>
   return <>
     <label>Completed visit
-      <select value={record.reference} onChange={event => setSelected(event.target.value)}>
+      <select value={record.reference} onChange={event => {
+          setSelected(event.target.value)
+          setIncludeNotes(false)
+        }}>
         {visits.map(item => <option key={item.id} value={item.id}>
           {time(item.when)} · {item.patientName} · {item.doctorName}
         </option>)}
