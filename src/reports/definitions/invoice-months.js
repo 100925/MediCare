@@ -16,7 +16,7 @@ export default {
   rows(data, now) {
     const months = new Map()
     for (const visit of data.visits) {
-      if (!visit.invoice) continue
+      if (!visit.invoice || !Number.isFinite(Date.parse(visit.invoice.date))) continue
       const month = localDay(visit.invoice.date).slice(0, 7)
       const row = months.get(month) || {
         id: month, month, count: 0, gross: 0, received: 0, due: 0,
