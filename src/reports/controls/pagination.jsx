@@ -18,6 +18,10 @@ export default {
       </label>
       <span aria-live="polite">{window.first}–{window.last} of {total}</span>
       {window.pages > 1 && <div className="actions">
+        <button type="button" disabled={window.page === 1}
+          onClick={() => change({...value, page: 1})}>First page</button>
+        <button type="button" disabled={window.page === window.pages}
+          onClick={() => change({...value, page: window.pages})}>Last page</button>
         <button type="button" className="secondary" disabled={window.page === 1}
           onClick={() => change({...value, page: window.page - 1})}>Previous page</button>
         <button type="button" className="secondary" disabled={window.page === window.pages}
