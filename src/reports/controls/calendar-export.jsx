@@ -9,7 +9,7 @@ function CalendarExport({view}) {
     const url = URL.createObjectURL(new Blob([content], {type: 'text/calendar;charset=utf-8'}))
     const link = document.createElement('a')
     link.href = url
-    link.download = 'medicare-appointments.ics'
+    link.download = 'medicare-appointments-' + new Date().toISOString().slice(0, 10) + '.ics'
     document.body.append(link)
     try {
       link.click()
