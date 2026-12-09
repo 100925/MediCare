@@ -20,3 +20,5 @@ h1,h2,h3,h4{font-weight:650}h1,h2{letter-spacing:-.045em}h1{font-size:42px}h2{fo
   background: #193f36;
 }
 .skip-link:focus { transform: translateY(0); }
+
+.record p { white-space: pre-wrap; overflow-wrap: anywhere; }
