@@ -52,7 +52,9 @@ export default function Reports({data, now}) {
       <h2>{report.title}</h2>
       <p>{report.description}</p>
       <ReportExplorer report={report} rows={rows}>
-        {view => <ReportTable report={{...report, columns: view.columns}} rows={view.rows}/>}
+        {view => rows.length > 0 && !view.rows.length
+          ? <p role="status">No rows match the current filters.</p>
+          : <ReportTable report={{...report, columns: view.columns}} rows={view.rows}/>}
       </ReportExplorer>
     </article>
   </section>
