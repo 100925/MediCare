@@ -34,7 +34,7 @@ function Auth({onLogin}){
 }
 function Directory({data,mutate}){
   const [search,setSearch]=useState('')
-  const docs=data.doctors.filter(d=>(d.name+' '+d.specialty).toLowerCase().includes(search.toLowerCase()))
+  const docs=data.doctors.filter(d=>(d.name+' '+d.specialty).toLowerCase().includes(search.trim().toLowerCase()))
   return <><label className="search">Search doctors or specialties<input type="search" value={search} placeholder="e.g. General medicine" onChange={e=>setSearch(e.target.value)}/></label><div className="cards">{docs.map(d=><article key={d.id}><p className="eyebrow">{d.specialty}</p><h3>{d.name}</h3><p>{money(d.fee)} consultation · {d.rating?'★ '+d.rating:'Awaiting reviews'}</p>
   <div className="slots">{data.slots.filter(s=>s.doctor===d.id&&s.open).map(s=><Action key={s.id} label={time(s.when)} run={()=>mutate('book',{slot:s.id},'Appointment booked.')}/>)}</div>{!data.slots.some(s=>s.doctor===d.id&&s.open)&&<small>No open slots.</small>}</article>)}</div>{!docs.length&&<p>No doctors match your search.</p>}</>
 }
