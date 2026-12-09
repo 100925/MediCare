@@ -33,6 +33,10 @@ export default function ReportExplorer({report, rows, children}) {
   }
   return <>
     <div className="report-controls">{panels}</div>
+    {Object.keys(settings).length > 0 &&
+      <button type="button" className="secondary" onClick={() => setSettings({})}>
+        Reset report controls
+      </button>}
     {children(view)}
   </>
 }
