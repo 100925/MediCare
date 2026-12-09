@@ -52,7 +52,7 @@ function Planner({data, now, reload}) {
         <input type="date" value={form.first} onChange={e => change('first', e.target.value)}/>
       </label>
       <label>Last date
-        <input type="date" value={form.last} onChange={e => change('last', e.target.value)}/>
+        <input type="date" min={form.first || today} value={form.last} onChange={e => change('last', e.target.value)}/>
       </label>
       <div className="actions">
         {days.map((day, index) => <label key={day}>
