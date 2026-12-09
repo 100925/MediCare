@@ -79,6 +79,10 @@ function Overview({data,now,open}){
 }
 function App(){
   const [signed,setSigned]=useState(!!sessionStorage.getItem('medicare-token')),[data,setData]=useState(null),[page,setPage]=useState('Overview'),[msg,setMsg]=useState(''),[invoice,setInvoice]=useState(null),[now,setNow]=useState(Date.now())
+  useEffect(() => {
+    const screen = signed ? (invoice ? 'Consultation invoice' : page) : 'Account access'
+    document.title = screen + ' | MediCare'
+  }, [signed, invoice, page])
   function logout(){sessionStorage.removeItem('medicare-token');setSigned(false);setData(null);setInvoice(null);setPage('Overview');setMsg('')}
   async function reload(){try{setData(await api('workspace'));setNow(Date.now())}catch(e){if(e.status===401){logout();return}throw e}}
   useEffect(()=>{if(!signed)return;const refresh=()=>reload().catch(e=>setMsg(e.message));refresh();const i=setInterval(refresh,60000);return ()=>clearInterval(i)},[signed])
