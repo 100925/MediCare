@@ -23,6 +23,9 @@ function Statement({data}) {
         {patients.map(item => <option key={item.id} value={item.id}>{item.name} · {item.id}</option>)}
       </select>
     </label>}
+    {data.user.role === 'admin' && !patient && <p role="status">
+      {patients.length ? 'Select a patient to view their invoices.' : 'No patient invoices have been issued.'}
+    </p>}
     {patient && <>
       <label>Invoice period
         <select value={currentPeriod} onChange={event => setPeriod(event.target.value)}>
