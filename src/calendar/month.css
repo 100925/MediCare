@@ -1,0 +1,53 @@
+.appointment-month {
+  margin-block: 1rem;
+}
+.appointment-month summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.month-grid {
+  width: 100%;
+  max-width: 42rem;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+.month-grid caption {
+  padding: .75rem;
+  font-weight: 650;
+  text-align: start;
+}
+.month-grid td, .month-grid th {
+  text-align: center;
+  padding: .15rem;
+}
+.month-grid button {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: .25rem;
+  background: white;
+  color: #164e40;
+  border: 1px solid #b9cabe;
+}
+.month-grid button[aria-current="date"] {
+  outline: 2px solid #276450;
+  outline-offset: -3px;
+}
+.month-grid button[aria-pressed="true"] {
+  background: #205844;
+  color: white;
+}
+.month-grid small {
+  display: block;
+  font-size: .7rem;
+}
+.calendar-agenda {
+  padding: 0;
+  list-style: none;
+}
+.calendar-agenda li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1rem;
+  padding: .5rem 0;
+  border-block-end: 1px solid #d3e0d7;
+}
