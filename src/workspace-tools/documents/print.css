@@ -6,7 +6,7 @@
 .medicare-document header {
   display: block;
   height: auto;
-  padding: .5rem 0;
+  padding: 0.5rem 0;
   border-bottom: 1px solid #94ad9f;
 }
 .medicare-document section {
@@ -19,7 +19,7 @@
 .medicare-document dl {
   display: grid;
   grid-template-columns: minmax(7rem, auto) 1fr;
-  gap: .4rem .8rem;
+  gap: 0.4rem 0.8rem;
 }
 .medicare-document dt {
   font-weight: 650;
@@ -44,10 +44,12 @@
     margin: 0;
     padding: 0;
   }
-  .medicare-print-root h2, .medicare-print-root h3 {
+  .medicare-print-root h2,
+  .medicare-print-root h3 {
     break-after: avoid;
   }
-  .medicare-print-root tr, .medicare-print-root dl {
+  .medicare-print-root tr,
+  .medicare-print-root dl {
     break-inside: avoid;
   }
 }

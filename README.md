@@ -91,3 +91,17 @@ Use Node 24 for both hosts. Generate a secret locally with `node -e "console.log
 - **Blank page or API connection refused** — use the Vite address printed by npm run dev, keep both processes running, and check the API at http://127.0.0.1:5000/api/health. Opening index.html directly bypasses Vite.
 - **Port in use** — stop an earlier project terminal with Ctrl+C. To change the API port locally, set PORT in .env before restarting the dev command.
 - **No doctor slots** — publish a future slot as the doctor. The four sample slots are added only on initial setup.
+
+## Explore appointment and billing reports
+
+Use fictional data for the demo. Open **Reports → Appointment ledger** to
+browse the month, filter appointment times by local date and sort matching
+rows. **Download filtered CSV** includes matches across all pages and uses
+the underlying timestamps. Keep exported files private.
+
+With the doctor demo, compare the **Clinic day sheet** with **Doctor schedule
+utilization**. In the admin demo, check **Billing by doctor** against
+**Outstanding invoices** before and after recording payment.
+
+Run `npm test` and `npm run build` before submitting changes. The verification
+workflow runs both commands on Node.js 22 and 24 for pull requests.
