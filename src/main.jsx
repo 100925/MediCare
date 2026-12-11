@@ -32,12 +32,96 @@ function Auth({onLogin}){
   <button className="link" onClick={()=>setRegister(!register)}>{register?'Return to sign in':'Register as a patient'}</button>
   {demo&&<div className="demo"><h3>Explore a demo account</h3><div className="actions">{['patient','doctor','admin'].map(role=><button key={role} disabled={busy} className="secondary capitalize" onClick={async()=>{setBusy(true);try{await login({email:role+'@medicare.test',password:'MediCareDemo1!'})}catch(e){setError(e.message)}finally{setBusy(false)}}}>{role}</button>)}</div></div>}{error&&<p role="alert">{error}</p>}</section></main>
 }
-function Directory({data,mutate}){
-  const [search,setSearch]=useState('')
-  const docs=data.doctors.filter(d=>(d.name+' '+d.specialty).toLowerCase().includes(search.trim().toLowerCase()))
-  return <><label className="search">Search doctors or specialties<input type="search" value={search} placeholder="e.g. General medicine" onChange={e=>setSearch(e.target.value)}/></label><div className="cards">{docs.map(d=><article key={d.id}><p className="eyebrow">{d.specialty}</p><h3>{d.name}</h3><p>{money(d.fee)} consultation · {d.rating?'★ '+d.rating:'Awaiting reviews'}</p>
-  <div className="slots">{data.slots.filter(s=>s.doctor===d.id&&s.open).map(s=><Action key={s.id} label={time(s.when)} run={()=>mutate('book',{slot:s.id},'Appointment booked.')}/>)}</div>{!data.slots.some(s=>s.doctor===d.id&&s.open)&&<small>No open slots.</small>}</article>)}</div>{!docs.length&&<p>No doctors match your search.</p>}</>
+
+function Directory({ data, mutate }) {
+  const [search, setSearch] = useState('')
+  const [specialty, setSpecialty] = useState('')
+
+  const specialties = [
+    ...new Set(
+      data.doctors.map(doctor => doctor.specialty).filter(Boolean)
+    )
+  ].sort((left, right) => left.localeCompare(right))
+
+  const query = search.trim().toLowerCase()
+
+  const docs = data.doctors.filter(doctor => {
+    const matchesText = (
+      doctor.name + ' ' + (doctor.specialty || '')
+    ).toLowerCase().includes(query)
+
+    return matchesText &&
+      (!specialty || doctor.specialty === specialty)
+  })
+
+  return (
+    <>
+      <label>
+        Filter by specialty
+        <select
+          value={specialty}
+          onChange={event => setSpecialty(event.target.value)}
+        >
+          <option value="">All specialties</option>
+          {specialties.map(name => (
+            <option key={name} value={name}>
+              {name}
+            </option>
+          ))}
+        </select>
+      </label>
+
+      <label className="search">
+        Search doctors or specialties
+        <input
+          type="search"
+          value={search}
+          placeholder="e.g. General medicine"
+          onChange={e => setSearch(e.target.value)}
+        />
+      </label>
+
+      <div className="cards">
+        {docs.map(d => (
+          <article key={d.id}>
+            <p className="eyebrow">{d.specialty}</p>
+            <h3>{d.name}</h3>
+
+            <p>
+              {money(d.fee)} consultation ·{' '}
+              {d.rating ? '★ ' + d.rating : 'Awaiting reviews'}
+            </p>
+
+            <div className="slots">
+              {data.slots
+                .filter(s => s.doctor === d.id && s.open)
+                .map(s => (
+                  <Action
+                    key={s.id}
+                    label={time(s.when)}
+                    run={() =>
+                      mutate(
+                        'book',
+                        { slot: s.id },
+                        'Appointment booked.'
+                      )
+                    }
+                  />
+                ))}
+            </div>
+
+            {!data.slots.some(
+              s => s.doctor === d.id && s.open
+            ) && <small>No open slots.</small>}
+          </article>
+        ))}
+      </div>
+
+      {!docs.length && <p>No doctors match your search.</p>}
+    </>
+  )
 }
+
 function Action({run,label}){
   const [busy,setBusy]=useState(false),[error,setError]=useState('')
   return <span><button className="secondary" disabled={busy} onClick={async()=>{setBusy(true);setError('');try{await run()}catch(e){setError(e.message)}finally{setBusy(false)}}}>{busy?'Working…':label}</button>{error&&<small className="error" role="alert">{error}</small>}</span>
